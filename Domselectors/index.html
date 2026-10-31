@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dom Selectors</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Dom Selectors</h1>
+    <p>Click button to see how different selectors work!</p>
+
+    <div class="box">
+      <h3>Sample Elements:</h3>
+      <div id="myId">1.I have Id:"myId"</div>
+      <div class="item">2. I have class:"item"</div>
+      <div class="item fruit">3. I have class:"item fruit"</div>
+      <div class="item">4. I have class:item</div>
+      <div class="item">5. I am a paragraph with class "item</div>
+    </div>
+
+    <div class="buttons">
+      <button onclick="findId()">1.Find by Id</button>
+      <button onclick="findClass()">2. Find by class</button>
+      <button onclick="findTag()">3. Find by Tag</button>
+      <button onclick="queryOne()">4.querySelector</button>
+      <button onclick="queryAll()">5. querySelectorAll</button>
+    </div>
+    <div id="result"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

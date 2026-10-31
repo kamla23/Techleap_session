@@ -1,0 +1,308 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #05070d;
+  color: white;
+}
+
+.whole {
+  display: flex;
+  height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 250px;
+  background: #070b14;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
+}
+
+.sidebar h2 {
+  font-size: 24px;
+  margin-bottom: 40px;
+
+}
+.sidebar h2 span {
+  color: #336f8f;
+}
+.sidebar ul {
+  list-style: none;
+   margin-bottom: 450px;
+}
+
+.sidebar ul li {
+  padding: 12px 15px;
+  margin-bottom: 30px;
+  cursor: pointer;
+  color: gray;
+  
+}
+.sidebar ul li:hover {
+  background: #111827;
+  color: white;
+}
+
+.myname {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1e293b;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.shortname {
+  background: #32708b;
+  border-radius: 50%;
+  font-weight: bold;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.myname p {
+  font-size: 14px;
+}
+
+.myname small {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+
+
+.main {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.search-box {
+  position: relative;
+  width: 400px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 15px 10px 40px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  background: #2a2a2a;
+  color: white;
+}
+
+.search-box i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: gray;
+}
+
+.icons {
+  display: flex;
+  gap: 20px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ================= HERO SECTION ================= */
+
+.hero {
+  height: 250px;
+  border-radius: 20px;
+  padding: 40px;
+  background: url("https://i.pinimg.com/1200x/16/1e/00/161e005fd6eab1d67d70654a729f7503.jpg")
+    center/cover;
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.hero-text {
+  max-width: 400px;
+}
+
+.tag {
+  background: #275775;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  margin: 15px 0;
+  font-size: 36px;
+}
+
+.hero p {
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+.hero-buttons button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 20px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.watch {
+  background: #275775;
+  color: white;
+}
+
+.watch:hover {
+  background: #3b7ea1;
+}
+
+.watchlist {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.watchlist:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ================= TRENDING SECTION ================= */
+
+.trending {
+  background: #111;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  font-size: 22px;
+}
+
+.section-title a {
+  text-decoration: none;
+  color: #4da6ff;
+  font-size: 14px;
+}
+
+.section-title a:hover {
+  text-decoration: underline;
+}
+
+/* ================= MOVIE GRID ================= */
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ================= MOVIE CARD ================= */
+
+.movie-card {
+  background: #1e1e1e;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  transition: 0.3s ease;
+}
+
+.movie-card:hover img {
+  transform: scale(1.08);
+}
+
+
+@media (max-width: 768px) {
+
+  .whole {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sidebar nav {
+    display: none; 
+  }
+
+  .myname {
+    display: none; 
+  }
+
+  .main {
+    padding: 15px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .hero {
+    height: auto;
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-card img {
+    height: 220px;
+  }
+}

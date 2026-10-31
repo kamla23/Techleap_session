@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      #main {
+        position: relative;
+        width: 500px;
+      }
+      #img {
+        width: 100%;
+        display: flex;
+      }
+      #preBtn,
+      #nextBtn {
+        position: absolute;
+        top: 45%;
+        background: #3c3838;
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+
+        cursor: pointer;
+      }
+      #preBtn {
+        left: 5px;
+      }
+      #nextBtn {
+        right: 5px;
+      }
+      #dots {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(255, 255, 255, 0.6);
+        padding: 6px 12px;
+        border-radius: 15px;
+      }
+      .dot {
+        height: 10px;
+        width: 10px;
+        background: gray;
+        border-radius: 50%;
+        display: inline-block;
+        margin: 3px;
+        cursor: pointer;
+      }
+
+      .dot.active {
+        background: black;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main">
+      <button id="preBtn"><i class="fa-solid fa-chevron-left"></i></button>
+      <img id="img" src="image1.jpg" />
+      <button id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+
+      <div id="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <script>
+      let images = [
+        "image1.jpg",
+        "image2.jpeg",
+        "image3.png",
+        "image4.jpg",
+        "image5.jpg",
+      ];
+      let img = document.getElementById("img");
+      let nextBtn = document.getElementById("nextBtn");
+      let preBtn = document.getElementById("preBtn");
+      let dots = document.querySelectorAll(".dot");
+      let i = 0;
+      nextBtn.addEventListener("click", function () {
+        if (i == images.length - 1) {
+          i = 0;
+        } else {
+          i = i + 1;
+        }
+        img.src = images[i];
+
+        for (let j = 0; j < dots.length; j++) {
+          dots[j].classList.remove("active");
+        }
+        dots[i].classList.add("active");
+      });
+
+      preBtn.addEventListener("click", function () {
+        if (i == 0) {
+          i = images.length - 1;
+        } else {
+          i = i - 1;
+        }
+        img.src = images[i];
+        for (let j = 0; j < dots.length; j++) {
+          dots[j].classList.remove("active");
+        }
+        dots[i].classList.add("active");
+      });
+
+      dots.forEach(function (dot, index) {
+        dot.addEventListener("click", function () {
+          i = index;
+          img.src = images[i];
+          for (let j = 0; j < dots.length; j++) {
+            dots[j].classList.remove("active");
+          }
+          dot.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
